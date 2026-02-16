@@ -1,0 +1,57 @@
+<div class="dynamic-card">
+  <h3 class="card-title">{{ data().title }}</h3>
+
+  @switch (data().type) {
+    @case ('table') {
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              @for (col of $any(data()).columns; track col) {
+                <th>{{ col }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of $any(data()).rows; track $index) {
+              <tr>
+                @for (cell of row; track $index) {
+                  <td>{{ cell }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    @case ('bar-chart') {
+      <div class="bar-chart">
+        @for (item of $any(data()).data; track item.label) {
+          <div class="bar-row">
+            <span class="bar-label">{{ item.label }}</span>
+            <div class="bar-track">
+              <div class="bar-fill" [style.width.%]="barPercent(item.value)"></div>
+            </div>
+            <span class="bar-value">{{ item.value | currency }}</span>
+          </div>
+        }
+      </div>
+    }
+
+    @case ('pie-chart') {
+      <div class="pie-chart-wrapper">
+        <div class="pie" [style.background]="conicGradient()"></div>
+        <div class="pie-legend">
+          @for (slice of pieSlices(); track slice.label) {
+            <div class="legend-item">
+              <span class="legend-dot" [style.background]="slice.color"></span>
+              <span class="legend-label">{{ slice.label }}</span>
+              <span class="legend-value">{{ slice.value | currency }} ({{ slice.percent | number:'1.0-0' }}%)</span>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  }
+</div>

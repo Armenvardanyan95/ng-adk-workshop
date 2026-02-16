@@ -1,0 +1,30 @@
+@if (data().transactions.length) {
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Merchant</th>
+          <th>Category</th>
+          <th>Description</th>
+          <th class="amount-col">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (tx of data().transactions; track tx.id) {
+          <tr [class.credit]="tx.type === 'credit'">
+            <td>{{ tx.date | date:'mediumDate' }}</td>
+            <td>{{ tx.merchant ?? '—' }}</td>
+            <td><span class="category-badge">{{ tx.categoryId }}</span></td>
+            <td>{{ tx.description }}</td>
+            <td class="amount-col" [class.credit-amount]="tx.type === 'credit'">
+              {{ tx.type === 'credit' ? '+' : '-' }}{{ tx.amount | currency }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="empty">No transactions found.</p>
+}

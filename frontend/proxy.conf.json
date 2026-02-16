@@ -1,0 +1,14 @@
+{
+  "/run_sse": {
+    "target": "http://localhost:8000",
+    "secure": false
+  },
+  "/run": {
+    "target": "http://localhost:8000",
+    "secure": false
+  },
+  "/apps": {
+    "target": "http://localhost:8000",
+    "secure": false
+  }
+}

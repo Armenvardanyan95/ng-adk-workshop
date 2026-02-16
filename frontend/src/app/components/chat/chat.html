@@ -1,0 +1,44 @@
+<div class="chat-container">
+  <div class="chat-messages" #scrollContainer>
+    @for (msg of agent.messages(); track $index) {
+      <div class="message" [class.user]="msg.role === 'user'" [class.assistant]="msg.role === 'assistant'">
+        <div class="message-label">{{ msg.role === 'user' ? 'You' : 'Agent' }}</div>
+
+        @if (msg.content) {
+          <div class="message-text">{{ msg.content }}</div>
+        }
+
+        @for (toolCall of msg.toolCalls; track toolCall.toolName) {
+          @if (getComponent(toolCall); as comp) {
+            <div class="tool-result">
+              <ng-container *ngComponentOutlet="comp; inputs: getComponentInputs(toolCall)" />
+            </div>
+          }
+        }
+      </div>
+    }
+
+    @if (agent.isLoading()) {
+      <div class="message assistant">
+        <div class="message-label">Agent</div>
+        <div class="typing-indicator">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="chat-input-area">
+    <textarea
+      [value]="inputText()"
+      (input)="inputText.set($any($event.target).value)"
+      (keydown)="onKeydown($event)"
+      placeholder="Ask about your transactions..."
+      rows="1"
+      [disabled]="agent.isLoading()"
+    ></textarea>
+    <button (click)="send()" [disabled]="agent.isLoading() || !inputText().trim()">
+      Send
+    </button>
+  </div>
+</div>

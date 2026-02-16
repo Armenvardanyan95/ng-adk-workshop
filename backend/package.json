@@ -1,0 +1,24 @@
+{
+  "name": "finance-agent-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "agent.ts",
+  "scripts": {
+    "start": "concurrently \"json-server --watch db.json --port 3001\" \"npx tsx server.ts\"",
+    "db": "json-server --watch db.json --port 3001",
+    "agent": "npx tsx server.ts"
+  },
+  "dependencies": {
+    "@google/adk": "^0.3.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "json-server": "^1.0.0-beta.3",
+    "tsx": "^4.19.0",
+    "concurrently": "^9.1.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "typescript": "^5.7.0"
+  }
+}
