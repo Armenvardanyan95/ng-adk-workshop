@@ -41,7 +41,7 @@ Create a `backend/.env` file:
 
 ```
 GOOGLE_GENAI_USE_VERTEXAI=FALSE
-GOOGLE_GENAI_API_KEY=your_api_key_here
+GEMINI_API_KEY=your_api_key_here
 ```
 
 ### 3. Run the backend (Terminal 1)
